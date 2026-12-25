@@ -245,4 +245,22 @@ public class GlobalUtils {
             logger.log(Level.WARNING, "Page load wait completed with timeout; proceeding", e);
         }
     }
+
+    public void fluentWait() {
+
+        // WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        // WebElement ele = wait.until(ExpectedConditions.elementToBeClickable(By.id("fdssdf")));
+        // ele.sendKeys("dsfsfsd");
+        // Wait<WebDriver> wait = new FluentWait<>(driver).withTimeout(Duration.ofSeconds(10))
+        //         .pollingEvery(Duration.ofSeconds(15))
+        //         .ignoring(NoSuchElementException.class);
+        String windownHandle = driver.getWindowHandle();
+        for (String window : driver.getWindowHandles()) {
+            if (!window.equals(windownHandle)) {
+                driver.switchTo().window(window);
+            }
+        }
+
+    }
+
 }
